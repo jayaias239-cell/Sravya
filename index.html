@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport adjusted for perfect iPhone scaling -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mission IAS 2027 🇮🇳</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600&family=Tiro+Telugu&display=swap" rel="stylesheet">
+    
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <audio id="audio-bgm" loop><source src="bgm.mp3" type="audio/mpeg"></audio>
+    <audio id="audio-voice"><source src="voice.mp3" type="audio/mpeg"></audio>
+    <audio id="audio-stamp"><source src="stamp.mp3" type="audio/mpeg"></audio>
+
+    <!-- PURE DARK PREMIUM BACKGROUND (NO GALIZ) -->
+    <div class="national-bg"></div>
+
+    <!-- PHASE 1: Intro -->
+    <section id="intro-screen" class="full-screen active-screen">
+        <div class="confidential-file" id="gov-file">
+            <h2 class="gov-title">GOVERNMENT OF INDIA</h2>
+            <h1 class="confidential-text">CONFIDENTIAL</h1>
+            <p class="aspirant-name">Aspirant: Sravya Reddy</p>
+            <div class="wax-seal" id="wax-seal-btn" onclick="breakSeal()">
+                <span class="seal-text">SEAL</span>
+            </div>
+            <p class="tap-hint">Tap to Open File</p>
+        </div>
+    </section>
+
+    <!-- PHASE 1.5: Earphone Screen -->
+    <section id="earphone-screen" class="full-screen hidden-screen">
+        <div class="earphone-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="earphone-icon">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+            </svg>
+            <h2 class="earphone-text">Please plug in earphones for the best experience...</h2>
+        </div>
+    </section>
+
+    <!-- PHASE 2: Gallery -->
+    <section id="gallery-screen" class="full-screen hidden-screen">
+        <div class="slideshow-container">
+            <div class="slide active-slide">
+                <img src="solo1.jpeg" alt="Solo 1" class="full-img">
+                <div class="cinematic-text">కలలు కనడం కాదు... వాటిని శాసించడం నేర్చుకో.</div>
+            </div>
+            <div class="slide">
+                <img src="solo2.jpeg" alt="Solo 2" class="full-img">
+                <div class="cinematic-text">ఓటమి కేవలం ఇంకో ప్రయత్నానికి ఆరంభం మాత్రమే.</div>
+            </div>
+            <div class="slide">
+                <img src="solo3.jpeg" alt="Solo 3" class="full-img">
+                <div class="cinematic-text">నీ లక్ష్యం దేశానికి సేవ చేయడం.</div>
+            </div>
+            <div class="slide">
+                <img src="solo4.jpeg" alt="Solo 4" class="full-img">
+                <div class="cinematic-text">The Nation awaits your signature...</div>
+            </div>
+            <div class="slide">
+                <img src="solo5.jpeg" alt="Solo 5" class="full-img">
+                <div class="cinematic-text">ఈ కష్టం తాత్కాలికం... కానీ నువ్వు సాధించే విజయం శాశ్వతం.</div>
+            </div>
+            <div class="slide">
+                <img src="solo6.jpeg" alt="Solo 6" class="full-img">
+                <div class="cinematic-text">నీకంటూ ఒక తోడు ఎప్పుడూ ఉంటుందని మర్చిపోకు.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 3: Core Voice (Fully Responsive) -->
+    <section id="grad-screen" class="full-screen hidden-screen">
+        <div class="split-layout">
+            <div class="photo-side">
+                <div class="ias-frame-box">
+                    <div class="glowing-frame">
+                        <img src="lbsnaa_photo.jpeg" alt="Future IAS" class="grad-img">
+                    </div>
+                    <div class="brass-nameplate">
+                        <span class="nameplate-glow"></span>
+                        <h2 class="ias-name">SRAVYA REDDY, IAS</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="script-side">
+                <div class="typing-container">
+                    <p id="voice-text"></p><span class="cursor" id="cursor">|</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 4: The Grand Finale -->
+    <section id="finale-screen" class="full-screen hidden-screen">
+        <div class="finale-content" id="finale-elements">
+            
+            <div class="chakra-wrapper" id="emblem-box">
+                <!-- SVG Chakra -->
+                <svg class="pure-svg-chakra" id="ashoka-chakra" viewBox="0 0 100 100">
+                    <circle class="chakra-ring" cx="50" cy="50" r="45" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                    <circle class="chakra-ring" cx="50" cy="50" r="38" fill="none" stroke="#D4AF37" stroke-width="0.5"/>
+                    <g class="chakra-spokes" stroke="#D4AF37" stroke-width="1.5">
+                        <path d="M50,50 L50,5" transform="rotate(0 50 50)"/><path d="M50,50 L50,5" transform="rotate(15 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(30 50 50)"/><path d="M50,50 L50,5" transform="rotate(45 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(60 50 50)"/><path d="M50,50 L50,5" transform="rotate(75 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(90 50 50)"/><path d="M50,50 L50,5" transform="rotate(105 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(120 50 50)"/><path d="M50,50 L50,5" transform="rotate(135 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(150 50 50)"/><path d="M50,50 L50,5" transform="rotate(165 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(180 50 50)"/><path d="M50,50 L50,5" transform="rotate(195 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(210 50 50)"/><path d="M50,50 L50,5" transform="rotate(225 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(240 50 50)"/><path d="M50,50 L50,5" transform="rotate(255 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(270 50 50)"/><path d="M50,50 L50,5" transform="rotate(285 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(300 50 50)"/><path d="M50,50 L50,5" transform="rotate(315 50 50)"/>
+                        <path d="M50,50 L50,5" transform="rotate(330 50 50)"/><path d="M50,50 L50,5" transform="rotate(345 50 50)"/>
+                    </g>
+                    <circle class="chakra-center" cx="50" cy="50" r="5" fill="#D4AF37"/>
+                </svg>
+            </div>
+
+            <!-- NAME TYPING & PEN -->
+            <div class="reveal-box" id="name-box">
+                <h1 class="finale-name" id="finale-name-text"></h1>
+                <div class="golden-underline" id="name-line"></div>
+                <!-- PEN 1 -->
+                <div class="pen-container" id="pen-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5">
+                        <path d="M12 2L15 8L12 22L9 8L12 2Z" fill="#D4AF37" fill-opacity="0.3"/><line x1="12" y1="2" x2="12" y2="12"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- QUOTE REVEAL & PEN -->
+            <div class="reveal-box" id="quote-box" style="margin-top: clamp(15px, 3vh, 30px);">
+                <h2 class="lbsnaa-quote" id="final-quote">"Next time we meet, it should be in LBSNAA."</h2>
+                <div class="golden-underline" id="quote-line"></div>
+                <!-- PEN 2 -->
+                <div class="pen-container" id="pen-2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5">
+                        <path d="M12 2L15 8L12 22L9 8L12 2Z" fill="#D4AF37" fill-opacity="0.3"/><line x1="12" y1="2" x2="12" y2="12"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="whatsapp-wrapper" id="wa-box">
+                <p class="feedback-text">Ready for Attempt 3?</p>
+                <a href="https://wa.me/919346317852?text=Mission%202027%3A%20Let's%20do%20it%20buddy!%20%F0%9F%87%AE%F0%9F%87%B3" class="oath-btn" target="_blank">
+                    Oath to Success 🇮🇳
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

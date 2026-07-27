@@ -1,0 +1,85 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: #040814; color: #FFF; font-family: 'Poppins', sans-serif; overflow: hidden; }
+
+/* PURE DARK ELEGANT BACKGROUND */
+.national-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background: radial-gradient(circle at center, #081021 0%, #02040a 100%); overflow: hidden; }
+
+/* Screens Flow */
+.full-screen { width: 100vw; height: 100vh; height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; position: absolute; top: 0; left: 0; transition: opacity 1.5s ease-in-out; }
+.active-screen { opacity: 1; z-index: 10; pointer-events: auto; }
+.hidden-screen { opacity: 0; z-index: 0; pointer-events: none; }
+
+/* Earphone Screen */
+.earphone-content { text-align: center; padding: 20px; }
+.earphone-icon { width: clamp(60px, 10vw, 100px); height: clamp(60px, 10vw, 100px); margin-bottom: 25px; animation: pulse 2s infinite; }
+.earphone-text { font-family: 'Poppins', sans-serif; font-size: clamp(1.2rem, 3vw, 1.8rem); color: #D4AF37; letter-spacing: 1px; font-weight: 300; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* Intro Screen */
+.confidential-file { background: #d4c3a3; width: 90%; max-width: 500px; padding: clamp(20px, 5vw, 40px) 20px; border-radius: 5px; box-shadow: 0 20px 50px rgba(0,0,0,0.9); text-align: center; border: 2px solid #a8946e; position: relative; }
+.gov-title { font-family: 'Cinzel', serif; color: #333; font-size: clamp(1.2rem, 4vw, 1.8rem); letter-spacing: 2px; margin-bottom: 20px; border-bottom: 2px solid #333; display: inline-block; padding-bottom: 5px; }
+.confidential-text { font-family: 'Cinzel', serif; color: #b30000; font-size: clamp(1.8rem, 6vw, 2.5rem); font-weight: 700; letter-spacing: 3px; margin-bottom: 30px; border: 3px solid #b30000; display: inline-block; padding: 5px 15px; transform: rotate(-5deg); }
+.aspirant-name { font-family: 'Cinzel', serif; color: #111; font-size: clamp(1rem, 3vw, 1.3rem); font-weight: 700; margin-bottom: 40px; }
+.wax-seal { width: clamp(60px, 15vw, 80px); height: clamp(60px, 15vw, 80px); background: radial-gradient(circle, #cc0000 0%, #800000 100%); border-radius: 50%; margin: 0 auto; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 5px 15px rgba(0,0,0,0.5); border: 3px solid #990000; transition: transform 0.2s; }
+.wax-seal:hover { transform: scale(1.05); }
+.seal-text { font-family: 'Cinzel', serif; color: #ffcccc; font-size: clamp(0.7rem, 2vw, 0.9rem); font-weight: bold; letter-spacing: 2px; }
+.tap-hint { margin-top: 20px; color: #aaa; font-size: 0.9rem; font-weight: 600; animation: blink 1.5s infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* Gallery */
+.slideshow-container { width: 90%; max-width: 600px; height: clamp(350px, 65vh, 800px); position: relative; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); overflow: hidden; background: rgba(5, 10, 25, 0.6); border: 1px solid rgba(212, 175, 55, 0.3); backdrop-filter: blur(10px); }
+.slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: opacity 2s ease-in-out; padding: 15px; }
+.slide.active-slide { opacity: 1; z-index: 2; }
+.full-img { width: auto; max-width: 100%; max-height: 75%; border-radius: 8px; object-fit: contain; transform: scale(1.02); transition: transform 6s linear; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); }
+.active-slide .full-img { transform: scale(1); }
+.cinematic-text { margin-top: 20px; font-family: 'Tiro Telugu', serif; font-size: clamp(1rem, 3vw, 1.5rem); color: #FFF8DC; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); opacity: 0; transform: translateY(15px); transition: all 1.5s ease 1s; text-align: center; line-height: 1.6; }
+.active-slide .cinematic-text { opacity: 1; transform: translateY(0); }
+
+/* Core Layout (Responsive Split) */
+.split-layout { display: flex; flex-direction: row; justify-content: center; align-items: center; width: 95%; max-width: 1400px; height: 100%; max-height: 100dvh; gap: clamp(15px, 3vw, 40px); padding: 10px; }
+.photo-side { flex: 1; display: flex; justify-content: flex-end; align-items: center; }
+.script-side { flex: 1; display: flex; justify-content: flex-start; align-items: center; }
+
+/* 🌟 UNCROPPED PHOTO FIX 🌟 */
+.ias-frame-box { display: flex; flex-direction: column; align-items: center; width: auto; max-width: clamp(250px, 40vw, 450px); }
+.glowing-frame { display: inline-block; width: auto; padding: 6px; background: linear-gradient(45deg, #D4AF37, #FFF8DC, #D4AF37); border-radius: 10px; box-shadow: 0 0 40px rgba(212, 175, 55, 0.5); }
+.grad-img { width: auto; height: auto; max-width: 100%; max-height: 60vh; border-radius: 6px; display: block; filter: contrast(1.1); object-fit: contain; }
+
+.brass-nameplate { background: linear-gradient(to right, #8a6327, #c5a059, #8a6327); padding: clamp(8px, 1.5vw, 15px) clamp(15px, 3vw, 30px); border-radius: 5px; border: 2px solid #5c4316; box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.8); position: relative; overflow: hidden; margin-top: -15px; z-index: 3; width: 90%; min-width: 200px; text-align: center; }
+.nameplate-glow { position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent); transform: skewX(-20deg); animation: brassShine 4s infinite; }
+@keyframes brassShine { 0% { left: -100%; } 20%, 100% { left: 200%; } }
+.ias-name { font-family: 'Cinzel', serif; color: #111; font-size: clamp(0.9rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: 1px; margin: 0; white-space: nowrap; }
+
+/* Typing Box */
+.typing-container { width: 100%; max-width: 600px; background: rgba(10, 15, 25, 0.7); backdrop-filter: blur(10px); border-left: 4px solid #D4AF37; padding: clamp(15px, 3vw, 30px); border-radius: 10px; box-shadow: 0 15px 40px rgba(0,0,0,0.8); text-align: left; height: auto; max-height: clamp(250px, 60vh, 800px); overflow-y: auto; }
+#voice-text { display: inline; font-size: clamp(0.85rem, 2vh, 1.25rem); line-height: 1.7; color: #FFF; font-family: 'Poppins', sans-serif; }
+.cursor { color: #D4AF37; font-weight: bold; font-size: 1.2rem; animation: blink 1s infinite; }
+
+/* iPhone & iPad Responsive Logic */
+@media (max-width: 850px) {
+    .split-layout { flex-direction: column; gap: 15px; justify-content: center; padding: 20px 10px; }
+    .photo-side { flex: 0 0 auto; width: 100%; justify-content: center; }
+    .ias-frame-box { max-width: clamp(220px, 80vw, 350px); } 
+    .grad-img { max-height: 40vh; }
+    .script-side { flex: 1; width: 100%; justify-content: center; align-items: flex-start; }
+    .typing-container { padding: 15px; font-size: 0.9rem; max-height: 40vh; } 
+}
+
+/* 🌟 FINALE ELEMENTS 🌟 */
+.finale-content { text-align: center; width: 95%; max-width: 1000px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; height: 100%; }
+.chakra-wrapper { margin-bottom: clamp(15px, 3vh, 30px); position: relative; }
+.pure-svg-chakra { width: clamp(80px, 15vw, 150px); height: clamp(80px, 15vw, 150px); filter: drop-shadow(0 0 25px rgba(212,175,55,0.8)); }
+
+/* Dynamic Pen & Reveal Boxes */
+.reveal-box { position: relative; display: inline-block; max-width: 100%; }
+.finale-name { font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 5vw, 3.5rem); color: #D4AF37; letter-spacing: 2px; text-shadow: 0 0 20px rgba(212,175,55,0.5); min-height: 40px; white-space: nowrap; }
+.lbsnaa-quote { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem, 4vw, 2.5rem); color: #FFF; text-shadow: 0 0 15px rgba(212,175,55,0.6); opacity: 0; font-style: italic; }
+
+.golden-underline { position: absolute; bottom: -5px; left: 0; width: 0%; height: 3px; background: linear-gradient(90deg, transparent, #D4AF37, transparent); box-shadow: 0 0 10px #D4AF37; }
+
+.pen-container { position: absolute; width: clamp(25px, 5vw, 40px); height: clamp(25px, 5vw, 40px); bottom: -12px; left: -15px; opacity: 0; filter: drop-shadow(0 0 10px #D4AF37); z-index: 10; transform-origin: bottom left; }
+
+.feedback-text { font-family: 'Cinzel', serif; font-size: clamp(0.9rem, 2vw, 1.2rem); color: #D4AF37; margin-bottom: 10px; letter-spacing: 1px; margin-top: clamp(20px, 4vh, 40px); }
+.whatsapp-wrapper { opacity: 0; }
+.oath-btn { padding: clamp(10px, 2vh, 15px) clamp(20px, 4vw, 40px); font-size: clamp(1rem, 2.5vw, 1.3rem); color: #111; background: linear-gradient(45deg, #D4AF37, #FFF8DC, #D4AF37); border-radius: 5px; text-decoration: none; font-weight: 700; font-family: 'Cinzel', serif; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4); display: inline-block; transition: all 0.3s ease; border: 2px solid #8a6327; text-transform: uppercase; letter-spacing: 1px; }
+.oath-btn:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.7); }
